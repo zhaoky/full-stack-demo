@@ -253,24 +253,24 @@ const goToLogin = () => {
   .el-form-item {
     margin-bottom: var(--spacing-lg);
 
-    :deep(.el-input__inner) {
-      height: 48px;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      border-radius: var(--border-radius-medium);
-      font-size: var(--font-size-md);
-      transition: all var(--transition-normal);
+    // :deep(.el-input__inner) {
+    //   height: 48px;
+    //   background: rgba(255, 255, 255, 0.8);
+    //   border: 1px solid rgba(0, 0, 0, 0.1);
+    //   border-radius: var(--border-radius-medium);
+    //   font-size: var(--font-size-md);
+    //   transition: all var(--transition-normal);
 
-      &:focus {
-        background: rgba(255, 255, 255, 1);
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-      }
-    }
+    //   &:focus {
+    //     background: rgba(255, 255, 255, 1);
+    //     border-color: var(--color-primary);
+    //     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    //   }
+    // }
 
-    :deep(.el-input__prefix) {
-      color: var(--text-color-tertiary);
-    }
+    // :deep(.el-input__prefix) {
+    //   color: var(--text-color-tertiary);
+    // }
   }
 }
 

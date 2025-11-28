@@ -5,9 +5,10 @@
   "main": "dist/app.js",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/app.ts",
+    "dev": "NODE_ENV=development LOG_LEVEL=debug tsx watch src/app.ts",
+    "dev:info": "NODE_ENV=development LOG_LEVEL=info tsx watch src/app.ts",
     "build": "tsc",
-    "start": "node dist/app.js",
+    "start": "NODE_ENV=production node dist/app.js",
     "clean": "rimraf dist",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
@@ -26,6 +27,8 @@
     "migrate:generate": "tsx src/migrations/cli/migrate.ts generate"
   },
   "dependencies": {
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "bcryptjs": "^2.4.3",
     "commander": "^14.0.1",
     "compression": "^1.7.4",
@@ -42,6 +45,8 @@
     "mysql2": "^3.11.0",
     "redis": "^4.7.0",
     "sequelize": "^6.37.3",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "winston": "^3.14.2"
   },
   "devDependencies": {

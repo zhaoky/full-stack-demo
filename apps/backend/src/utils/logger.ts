@@ -36,6 +36,13 @@ const productionFormat = winston.format.combine(winston.format.timestamp({ forma
 const nodeEnv = process.env.NODE_ENV || 'development';
 const isProduction = nodeEnv === 'production';
 
+// 启动时输出配置信息
+console.log(`🔧 Logger Configuration:
+  Environment: ${nodeEnv}
+  Log Level: ${process.env.LOG_LEVEL || (isProduction ? 'info' : 'debug')}
+  Production Mode: ${isProduction}
+`);
+
 // 创建传输器
 const transports: winston.transport[] = [
   // 控制台输出
@@ -75,6 +82,25 @@ export const logger = winston.createLogger({
   transports,
   exitOnError: false,
 });
+
+// 健康检查函数
+export const testLogger = () => {
+  logger.error('❌ 错误日志测试');
+  logger.warn('⚠️ 警告日志测试');
+  logger.info('ℹ️ 信息日志测试');
+  logger.http('🌐 HTTP日志测试');
+  logger.debug('🐛 调试日志测试');
+};
+
+// 启动时测试日志系统
+if (process.env.NODE_ENV !== 'test') {
+  setTimeout(() => {
+    logger.info('🚀 Logger system initialized successfully');
+    if (process.env.LOG_LEVEL === 'debug') {
+      logger.debug('🔍 Debug mode enabled - showing all log levels');
+    }
+  }, 100);
+}
 
 // HTTP 请求日志流
 export const morganStream = {
